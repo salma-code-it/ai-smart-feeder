@@ -1,0 +1,253 @@
+import argparse
+import time
+from datetime import datetime, timedelta
+
+from actuators.buzzer import BuzzerController
+from actuators.led import LEDController
+from actuators.servo import ServoController
+from ai.cat_classifier import CatClassifier
+from display.oled import OLEDDisplay
+from sensors.camera import CameraSensor
+from sensors.distance_sensor import DistanceSensor
+from sensors.rtc import RTCClock
+from utils.decision import DecisionEngine
+
+# Horaires de repas par défaut (format HH:MM)
+DEFAULT_FEED_TIMES = ["08:00", "13:00", "19:00"]
+FEED_WINDOW_MINUTES = 10      # Fenêtre d'autorisation après l'heure prévue
+DISTANCE_THRESHOLD_CM = 35.0  # Distance max pour déclencher la caméra
+COOLDOWN_SECONDS = 30         # Délai anti-répétition après une distribution
+
+
+def call_first_available(obj, method_names, *args, **kwargs):
+    """Appelle la première méthode disponible sur un module matériel."""
+    for name in method_names:
+        fn = getattr(obj, name, None)
+        if callable(fn):
+            return fn(*args, **kwargs)
+    return None
+
+
+def update_oled(oled, line1, line2="", line3=""):
+    """Met à jour l'écran OLED quelle que soit la signature de la classe OLEDDisplay."""
+    if oled is None:
+        return
+    if hasattr(oled, "show_message"):
+        oled.show_message(line1, line2, line3)
+    elif hasattr(oled, "display_text"):
+        oled.display_text(f"{line1}\n{line2}\n{line3}".strip())
+    elif hasattr(oled, "show"):
+        oled.show(line1, line2, line3)
+
+
+def set_led_state(led, state):
+    """Pilote les LEDs selon l'état du système (wait, success, alert, idle)."""
+    if led is None:
+        return
+    mapping = {
+        "wait": ["yellow", "set_yellow", "waiting"],
+        "success": ["green", "set_green", "success"],
+        "alert": ["red", "set_red", "alert"],
+        "idle": ["off", "blue", "set_blue", "idle"],
+    }
+    call_first_available(led, mapping.get(state, ["off"]))
+
+
+def get_current_time(rtc):
+    """Lit l'heure depuis la RTC DS3231 avec repli sur l'horloge système."""
+    if rtc is not None:
+        dt = call_first_available(rtc, ["get_datetime", "get_time", "now", "read_time"])
+        if isinstance(dt, datetime):
+            return dt
+        if isinstance(dt, str):
+            try:
+                return datetime.fromisoformat(dt)
+            except ValueError:
+                pass
+    return datetime.now()
+
+
+def is_feeding_time(current_dt, schedule_times, force_now=False):
+    """Vérifie si l'heure actuelle correspond à un créneau de repas."""
+    if force_now:
+        return True, "MODE DEMO (--now)"
+
+    for slot in schedule_times:
+        hour, minute = map(int, slot.split(":"))
+        scheduled_dt = current_dt.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        delta_sec = (current_dt - scheduled_dt).total_seconds()
+        if 0 <= delta_sec <= FEED_WINDOW_MINUTES * 60:
+            return True, f"CREANEAU {slot}"
+
+    return False, f"PROCHAIN: {schedule_times[0]}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Smart Pet Feeder - Raspberry Pi 5")
+    parser.add_argument(
+        "--now",
+        action="store_true",
+        help="Active immédiatement la fenêtre de distribution pour test/démonstration"
+    )
+    parser.add_argument(
+        "--schedule-test",
+        action="store_true",
+        help="Programme un créneau de test dans 15 secondes sur l'horloge RTC"
+    )
+    parser.add_argument(
+        "--distance",
+        type=float,
+        default=DISTANCE_THRESHOLD_CM,
+        help="Seuil de détection US-100 en cm (défaut: 35.0)"
+    )
+    args = parser.parse_args()
+
+    buzzer = None
+    led = None
+    servo = None
+    distance_sensor = None
+    camera = None
+    rtc = None
+    oled = None
+
+    try:
+        print("=== DÉMARRAGE SMART PET FEEDER ===")
+        buzzer = BuzzerController(pin=22, frequency=2000)
+        led = LEDController()
+        servo = ServoController()
+        distance_sensor = DistanceSensor()
+        rtc = RTCClock()
+        oled = OLEDDisplay()
+        camera = CameraSensor()
+        classifier = CatClassifier()
+        decision_engine = DecisionEngine()
+
+        # Configuration des horaires
+        now = get_current_time(rtc)
+        if args.schedule_test:
+            test_dt = now + timedelta(seconds=15)
+            schedule_times = [test_dt.strftime("%H:%M")]
+            print(f"[RTC] Mode --schedule-test : repas programmé à {schedule_times[0]} (dans 15s)")
+        else:
+            schedule_times = DEFAULT_FEED_TIMES
+
+        # Confirmation sonore et visuelle au démarrage
+        set_led_state(led, "wait")
+        update_oled(oled, "SMART PET FEEDER", "SYSTEME PRET", now.strftime("%H:%M:%S"))
+        buzzer.startup()
+        time.sleep(1.0)
+
+        last_feed_timestamp = 0.0
+
+        while True:
+            now = get_current_time(rtc)
+            time_str = now.strftime("%H:%M:%S")
+            allowed_time, schedule_label = is_feeding_time(now, schedule_times, force_now=args.now)
+
+            # 1. Hors créneau horaire
+            if not allowed_time:
+                set_led_state(led, "idle")
+                update_oled(oled, "HORS HORAIRE", schedule_label, time_str)
+                print(f"[{time_str}] Hors créneau ({schedule_label})...")
+                time.sleep(2.0)
+                continue
+
+            # 2. Vérification du délai anti-double ration
+            elapsed_since_feed = time.time() - last_feed_timestamp
+            if last_feed_timestamp > 0 and elapsed_since_feed < COOLDOWN_SECONDS:
+                remaining = int(COOLDOWN_SECONDS - elapsed_since_feed)
+                set_led_state(led, "idle")
+                update_oled(oled, "RATION SERVIE", f"PAUSE: {remaining}s", time_str)
+                time.sleep(1.0)
+                continue
+
+            # 3. Attente de présence devant la gamelle (US-100)
+            set_led_state(led, "wait")
+            distance = call_first_available(distance_sensor, ["get_distance", "read_distance", "measure"])
+            if distance is None:
+                distance = 999.0
+
+            update_oled(oled, "ATTENTE CHAT", f"Dist: {distance:.1f} cm", time_str)
+            print(f"[{time_str}] Surveillance US-100 : {distance:.1f} cm")
+
+            if distance > args.distance:
+                time.sleep(0.4)
+                continue
+
+            # 4. Animal détecté à proximité -> Capture caméra + IA YOLO
+            print(f"[{time_str}] Présence détectée ({distance:.1f} cm) -> Analyse caméra...")
+            update_oled(oled, "ANALYSE IA...", f"Dist: {distance:.1f} cm", "NE PAS BOUGER")
+
+            frame = call_first_available(camera, ["capture", "capture_frame", "get_frame", "read"])
+            result = call_first_available(classifier, ["predict", "classify", "detect"], frame)
+
+            # Extraction normalisée du résultat IA (dict, tuple ou str)
+            if isinstance(result, dict):
+                label = str(result.get("label", result.get("class", "none"))).lower()
+                confidence = float(result.get("confidence", result.get("score", 0.0)))
+            elif isinstance(result, (tuple, list)) and len(result) >= 2:
+                label = str(result[0]).lower()
+                confidence = float(result[1])
+            else:
+                label = str(result).lower() if result else "none"
+                confidence = 1.0 if label in ("cat", "dog") else 0.0
+
+            print(f"[{time_str}] Résultat IA : {label} (confiance={confidence:.2f})")
+
+            # 5. Décision finale (via DecisionEngine ou règles directes)
+            decision = call_first_available(
+                decision_engine,
+                ["evaluate", "decide", "make_decision"],
+                label=label,
+                confidence=confidence,
+                distance=distance,
+                is_meal_time=allowed_time
+            )
+
+            if decision is True or decision == "ALLOW" or (decision is None and label == "cat"):
+                # CAS CHAT AUTORISÉ
+                print(f"[{time_str}] CHAT RECONNU -> Distribution autorisée !")
+                set_led_state(led, "success")
+                update_oled(oled, "CHAT DETECTE!", f"Conf: {confidence*100:.0f}%", "DISTRIBUTION...")
+                buzzer.success()
+                call_first_available(servo, ["dispense", "feed", "open_and_close", "open"])
+                last_feed_timestamp = time.time()
+                time.sleep(2.0)
+
+            elif label == "dog" or decision == "DENY_DOG":
+                # CAS CHIEN DÉTECTÉ -> BLOCAGE + ALARME
+                print(f"[{time_str}] CHIEN DÉTECTÉ -> Accès refusé !")
+                set_led_state(led, "alert")
+                update_oled(oled, "CHIEN DETECTE!", "ACCES REFUSE", "TRAPPE BLOQUEE")
+                buzzer.alert()
+                time.sleep(2.0)
+
+            else:
+                # OBJET OU ANIMAL NON RECONNU
+                print(f"[{time_str}] Aucun chat confirmé ({label}).")
+                update_oled(oled, "NON RECONNU", f"Objet: {label}", "NOUVEL ESSAI...")
+                time.sleep(1.0)
+
+    except KeyboardInterrupt:
+        print("\n[SYSTEM] Arrêt demandé par l'utilisateur (Ctrl+C).")
+
+    finally:
+        print("[SYSTEM] Libération propre des composants matériels...")
+        if buzzer is not None:
+            buzzer.close()
+        if servo is not None:
+            call_first_available(servo, ["close", "cleanup", "stop"])
+        if led is not None:
+            call_first_available(led, ["off", "close", "cleanup"])
+        if distance_sensor is not None:
+            call_first_available(distance_sensor, ["close", "cleanup"])
+        if camera is not None:
+            call_first_available(camera, ["close", "stop", "release"])
+        if oled is not None:
+            update_oled(oled, "SYSTEME ARRETE", "", "")
+            call_first_available(oled, ["close", "clear"])
+        print("[SYSTEM] Tous les composants sont arrêtés proprement.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,448 @@
+timestamp,event,animal,distance_cm,gate_status,details
+2026-12-08 15:23:04,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:23:08,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:13,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:17,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:22,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:32,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:37,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:42,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:46,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:51,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:23:56,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:24:01,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:24:06,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:24:11,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:24:16,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:24:18,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:24:30,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:25:10,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:25:18,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:25:26,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:25:51,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:25:57,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:26:02,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:26:07,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:26:12,ERROR_SENSOR,none,N/A,closed,Verifier cablage 3.3V
+2026-12-08 15:26:13,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:29:40,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:29:44,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:29:50,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:29:56,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:30:02,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:30:07,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:30:13,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:30:19,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:30:25,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:30:27,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:30:57,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:31:01,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:31:06,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:31:08,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:32:03,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:32:07,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:32:13,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:32:19,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:32:23,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:33:07,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:33:13,MANUAL_FEED,none,N/A,opened_then_closed,Distribution manuelle via bouton GPIO 27
+2026-12-08 15:33:16,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:35:25,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:35:29,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:35:37,MANUAL_FEED,none,N/A,opened_90_then_closed_0,Distribution manuelle via bouton GPIO 27
+2026-12-08 15:35:38,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:35:44,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:35:50,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:35:56,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:36:03,MANUAL_FEED,none,N/A,opened_90_then_closed_0,Distribution manuelle via bouton GPIO 27
+2026-12-08 15:36:04,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:36:10,ERROR_SENSOR,none,N/A,closed,Verifier US-100
+2026-12-08 15:36:14,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:39:18,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:39:36,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:41:22,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:41:25,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:41:33,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:41:55,SYSTEM_STOP,none,N/A,closed,Arret manuel
+2026-12-08 15:45:07,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:45:11,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:16,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:22,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:23,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:25,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:26,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:29,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:30,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:35,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:36,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:43,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:45,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:47,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:48,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:45:51,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:45:59,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:11,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:13,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:16,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:17,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:20,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:22,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:30,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:31,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:45,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:46,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:52,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:53,GATE_CLOSED,no_animal,N/A,closed_0,Chat disparu
+2026-12-08 15:46:58,CAT_DETECTED,cat,N/A,opened_90,Chat detecte par IA
+2026-12-08 15:46:59,MANUAL_CLOSE,none,N/A,closed_0,Bouton manuel
+2026-12-08 15:47:03,MANUAL_OPEN,none,N/A,opened_90,Bouton manuel
+2026-12-08 15:47:07,MANUAL_CLOSE,none,N/A,closed_0,Bouton manuel
+2026-12-08 15:47:54,SYSTEM_STOP,none,N/A,closed,Arret manuel
+2026-12-08 15:56:38,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:56:38,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:56:45,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 15:56:47,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 15:56:48,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:56:55,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 15:56:56,FEEDING_DELAY,cat,N/A,closed,Delai minimum entre repas
+2026-12-08 15:56:58,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:57:08,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:57:19,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:57:28,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 15:57:29,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:57:31,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 2
+2026-12-08 15:57:33,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 15:57:36,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 15:57:39,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:57:49,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:58:00,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:58:06,FEEDING_DELAY,cat,N/A,closed,Delai minimum entre repas
+2026-12-08 15:58:10,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:58:11,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 15:58:21,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 15:58:29,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 16:41:16,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 16:41:17,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:41:22,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 16:41:24,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 16:41:27,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:41:30,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 16:41:31,FEEDING_DELAY,cat,N/A,closed,Delai minimum entre repas
+2026-12-08 16:41:35,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 16:42:02,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 16:42:02,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:42:05,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 16:42:07,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 16:42:12,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:42:15,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 16:42:17,FEEDING_DELAY,cat,N/A,closed,Delai minimum entre repas
+2026-12-08 16:42:23,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:42:24,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 16:42:49,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 16:42:49,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:42:52,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 16:42:54,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 16:42:58,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 16:42:59,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:43:02,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 16:43:19,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 16:43:19,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:43:22,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 16:43:24,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 16:43:29,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:43:39,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:43:50,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:44:00,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:44:02,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 16:44:26,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 16:44:26,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:44:29,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 16:44:31,GATE_CLOSED,none,N/A,closed_0,Fin de la duree d'ouverture
+2026-12-08 16:44:37,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:44:38,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 16:44:41,FEEDING_DELAY,cat,N/A,closed,Delai minimum entre repas
+2026-12-08 16:44:47,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:44:57,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:45:05,CAT_LEFT,no_animal,N/A,closed_0,Chat absent depuis 3 secondes
+2026-12-08 16:45:07,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 16:45:15,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 16:57:34,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 16:58:15,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:25:04,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:25:08,FEEDING_STARTED,cat,21.4,opened_90,Repas #1 ouvert pour 60s
+2026-12-08 17:26:08,GATE_CLOSED,none,N/A,closed_0,"Fermeture apres 60s, pause 40s"
+2026-12-08 17:26:48,FEEDING_STARTED,cat,17.4,opened_90,Repas #2 ouvert pour 60s
+2026-12-08 17:27:48,GATE_CLOSED,none,N/A,closed_0,"Fermeture apres 60s, pause 40s"
+2026-12-08 17:28:01,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:31:13,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:31:16,FEEDING_STARTED,cat,13.4,opened_90,Repas #1 ouvert (max 60s)
+2026-12-08 17:31:27,GATE_CLOSED,no_animal,14.6,closed_0,Aucun animal detecte -> fermeture et pause 40s
+2026-12-08 17:32:08,FEEDING_STARTED,cat,15.7,opened_90,Repas #2 ouvert (max 60s)
+2026-12-08 17:32:09,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:37:34,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:37:37,FEEDING_STARTED,cat,36.4,opened_90,Repas #1 ouvert (max 60s)
+2026-12-08 17:37:48,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:40:18,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:40:21,FEEDING_STARTED,cat,35.5,opened_90,Repas #1 ouvert (max 60s)
+2026-12-08 17:40:23,GATE_CLOSED,no_animal,29.8,closed_0,Aucun animal detecte -> fermeture et pause 40s
+2026-12-08 17:41:04,FEEDING_STARTED,cat,39.2,opened_90,Repas #2 ouvert (max 60s)
+2026-12-08 17:41:29,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:45:06,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:45:23,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:45:47,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:46:07,FEEDING_STARTED,cat,21.3,opened_90,Repas #1 ouvert (max 60s)
+2026-12-08 17:46:10,GATE_CLOSED,no_animal,19.9,closed_0,Aucun animal detecte -> fermeture et pause 40s
+2026-12-08 17:46:51,FEEDING_STARTED,cat,28.1,opened_90,Repas #2 ouvert (max 60s)
+2026-12-08 17:46:59,GATE_CLOSED,no_animal,34.3,closed_0,Aucun animal detecte -> fermeture et pause 40s
+2026-12-08 17:47:01,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:53:52,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:53:52,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 17:54:03,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 17:54:16,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 17:55:42,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 17:55:42,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 17:55:46,FEEDING_STARTED,cat,N/A,opened_90,Repas #1 ouvert (max 60s)
+2026-12-08 17:55:51,GATE_CLOSED,no_animal,N/A,closed_0,Aucun animal detecte -> fermeture et pause 40s
+2026-12-08 17:55:51,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 18:06:16,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 18:06:17,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 18:06:27,ERROR_SENSOR,none,N/A,closed,Mesure US100 invalide
+2026-12-08 18:06:29,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 18:57:03,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 18:57:08,FEEDING_STARTED,cat,17.1,opened_90,Repas #1
+2026-12-08 18:57:13,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 18:57:22,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 18:57:32,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 18:57:35,FEEDING_STARTED,cat,16.0,opened_90,Repas #1
+2026-12-08 18:57:44,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 18:58:23,DOG_BLOCKED,dog,21.2,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:23,DOG_BLOCKED,dog,18.7,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:24,DOG_BLOCKED,dog,17.5,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:25,DOG_BLOCKED,dog,18.3,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:25,DOG_BLOCKED,dog,18.2,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:26,DOG_BLOCKED,dog,17.6,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:26,DOG_BLOCKED,dog,17.3,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:27,DOG_BLOCKED,dog,19.3,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:29,DOG_BLOCKED,dog,19.0,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:30,DOG_BLOCKED,dog,19.8,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:30,DOG_BLOCKED,dog,19.6,closed_0,Chien detecte par YOLO
+2026-12-08 18:58:31,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:05:42,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:05:55,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:05:56,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:05:57,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:06:07,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:10:25,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:10:28,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:29,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:30,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:30,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:31,DOG_BLOCKED,cat_and_dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:32,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:33,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:34,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:10:38,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:21:56,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:22:04,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:22:06,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:22:07,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:22:07,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:22:11,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 19:22:16,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:22:45,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:22:50,FEEDING_STARTED,cat,14.1,opened_90,Repas #1
+2026-12-08 19:22:51,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 19:23:00,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 19:23:10,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 19:23:37,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:23:48,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:24:19,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:24:37,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:24:49,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:28:42,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:28:45,FEEDING_STARTED,cat,16.8,opened_90,Repas #1
+2026-12-08 19:28:55,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 19:29:10,DOG_BLOCKED,dog,21.2,closed_0,Chien detecte par YOLO
+2026-12-08 19:29:14,DOG_BLOCKED,dog,27.6,closed_0,Chien detecte par YOLO
+2026-12-08 19:29:17,DOG_BLOCKED,dog,28.7,closed_0,Chien detecte par YOLO
+2026-12-08 19:29:30,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 19:29:33,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 19:29:39,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:31:44,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:31:49,FEEDING_STARTED,cat,17.9,opened_90,Repas #1
+2026-12-08 19:31:53,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 19:31:58,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 19:32:00,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 19:32:15,DOG_BLOCKED,dog,16.1,closed_0,Chien detecte par YOLO
+2026-12-08 19:32:21,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:42:06,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:42:09,FEEDING_STARTED,cat,20.4,opened_90,Repas #1
+2026-12-08 19:42:11,GATE_CLOSED,cat,53.7,closed_0,Distance superieure ou egale a 40 cm
+2026-12-08 19:42:12,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 19:42:15,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 19:57:05,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 19:57:08,FEEDING_STARTED,cat,16.4,opened_90,Repas #1
+2026-12-08 19:57:11,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 19:57:37,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 19:57:39,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 19:58:14,FEEDING_STARTED,cat,22.0,opened_90,Repas #2
+2026-12-08 19:58:16,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 19:58:55,DOG_BLOCKED,dog,21.4,closed_0,Chien detecte par YOLO
+2026-12-08 19:58:58,DOG_BLOCKED,dog,46.1,closed_0,Chien detecte par YOLO
+2026-12-08 19:59:36,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 20:23:46,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 20:23:57,DOG_BLOCKED,dog,29.2,closed_0,Chien detecte par YOLO
+2026-12-08 20:23:58,DOG_BLOCKED,dog,35.8,closed_0,Chien detecte par YOLO
+2026-12-08 20:23:58,DOG_BLOCKED,dog,54.1,closed_0,Chien detecte par YOLO
+2026-12-08 20:23:59,DOG_BLOCKED,cat_and_dog,37.5,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:07,DOG_BLOCKED,cat_and_dog,30.1,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:09,DOG_BLOCKED,dog,22.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:16,DOG_BLOCKED,dog,29.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:29,DOG_BLOCKED,dog,27.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:31,DOG_BLOCKED,cat_and_dog,32.5,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:32,DOG_BLOCKED,cat_and_dog,32.5,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:37,DOG_BLOCKED,dog,41.1,closed_0,Chien detecte par YOLO
+2026-12-08 20:24:53,DOG_BLOCKED,dog,14.1,closed_0,Chien detecte par YOLO
+2026-12-08 20:25:00,DOG_BLOCKED,cat_and_dog,23.5,closed_0,Chien detecte par YOLO
+2026-12-08 20:25:12,DOG_BLOCKED,dog,21.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:25:20,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 20:25:28,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 20:25:45,FEEDING_STARTED,cat,38.5,opened_90,Repas #1
+2026-12-08 20:25:47,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 20:25:58,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 20:26:13,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 20:26:18,DOG_BLOCKED,dog,28.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:19,DOG_BLOCKED,dog,43.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:20,DOG_BLOCKED,dog,21.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:22,DOG_BLOCKED,dog,57.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:25,DOG_BLOCKED,dog,50.0,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:26,DOG_BLOCKED,dog,63.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:26,DOG_BLOCKED,dog,56.5,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:27,DOG_BLOCKED,dog,56.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:27,DOG_BLOCKED,dog,61.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:28,DOG_BLOCKED,cat_and_dog,50.6,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:29,DOG_BLOCKED,dog,53.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:32,DOG_BLOCKED,dog,58.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:33,DOG_BLOCKED,dog,35.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:34,DOG_BLOCKED,dog,42.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:36,DOG_BLOCKED,dog,42.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:36,DOG_BLOCKED,dog,37.5,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:40,DOG_BLOCKED,cat_and_dog,54.2,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:40,DOG_BLOCKED,dog,49.6,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:41,DOG_BLOCKED,dog,52.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:48,DOG_BLOCKED,cat_and_dog,35.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:26:59,DOG_BLOCKED,dog,37.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:00,DOG_BLOCKED,cat_and_dog,39.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:11,DOG_BLOCKED,cat_and_dog,56.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:16,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 20:27:25,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 20:27:29,DOG_BLOCKED,dog,56.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:37,DOG_BLOCKED,dog,43.0,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:44,DOG_BLOCKED,dog,64.1,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:45,DOG_BLOCKED,dog,72.2,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:45,DOG_BLOCKED,dog,81.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:46,DOG_BLOCKED,dog,80.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:46,DOG_BLOCKED,dog,83.6,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:47,DOG_BLOCKED,dog,81.7,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:48,DOG_BLOCKED,dog,89.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:51,DOG_BLOCKED,dog,74.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:53,DOG_BLOCKED,dog,28.2,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:54,DOG_BLOCKED,dog,14.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:27:55,DOG_BLOCKED,cat_and_dog,20.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:06,DOG_BLOCKED,dog,28.2,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:06,DOG_BLOCKED,dog,11.8,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:07,DOG_BLOCKED,dog,13.6,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:07,DOG_BLOCKED,dog,13.4,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:08,DOG_BLOCKED,dog,14.9,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:08,DOG_BLOCKED,dog,13.0,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:26,DOG_BLOCKED,dog,38.0,closed_0,Chien detecte par YOLO
+2026-12-08 20:28:53,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 20:29:00,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 20:29:05,DOG_BLOCKED,dog,22.3,closed_0,Chien detecte par YOLO
+2026-12-08 20:29:34,FEEDING_STARTED,cat,29.6,opened_90,Repas #1
+2026-12-08 20:29:36,GATE_CLOSED,cat,41.8,closed_0,Distance superieure ou egale a 40 cm
+2026-12-08 20:29:49,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 20:32:23,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 20:32:26,FEEDING_STARTED,cat,21.5,opened_90,Repas #1
+2026-12-08 20:32:28,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 20:32:45,DOG_BLOCKED,dog,21.1,closed_0,Chien detecte par YOLO
+2026-12-08 20:32:53,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:11:06,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:11:21,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:10:47,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:10:55,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:11:11,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:11:22,DOG_BLOCKED,cat_and_dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 21:11:37,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:14:16,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:14:19,FEEDING_STARTED,cat,21.8,opened_90,Repas #1
+2026-12-08 21:14:23,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 21:14:41,DOG_BLOCKED,dog,11.4,closed_0,Chien detecte par YOLO
+2026-12-08 21:14:42,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:15:13,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:15:18,DOG_BLOCKED,dog,16.4,closed_0,Chien detecte par YOLO
+2026-12-08 21:15:47,FEEDING_STARTED,cat,22.0,opened_90,Repas #1
+2026-12-08 21:15:49,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 21:15:49,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:16:59,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:17:03,FEEDING_STARTED,cat,14.0,opened_90,Repas #1
+2026-12-08 21:17:05,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 21:17:07,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 21:17:09,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 21:17:21,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:18:48,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:18:52,FEEDING_STARTED,cat,17.3,opened_90,Repas #1
+2026-12-08 21:19:11,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 21:19:24,DOG_BLOCKED,dog,15.7,closed_0,Chien detecte par YOLO
+2026-12-08 21:19:33,DOG_BLOCKED,dog,14.3,closed_0,Chien detecte par YOLO
+2026-12-08 21:19:41,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 21:19:45,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 21:19:53,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:58:38,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:59:15,FEEDING_STARTED,cat,28.3,opened_90,Repas #1
+2026-12-08 21:59:17,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 21:59:31,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 21:59:38,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 21:59:45,FEEDING_STARTED,cat,22.8,opened_90,Repas #1
+2026-12-08 21:59:47,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 21:59:57,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:00:21,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:00:28,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:00:41,FEEDING_STARTED,cat,20.6,opened_90,Repas #1
+2026-12-08 22:00:43,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 22:00:48,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:01:37,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:01:42,FEEDING_STARTED,cat,13.1,opened_90,Repas #1
+2026-12-08 22:01:46,GATE_CLOSED,cat,40.2,closed_0,Distance superieure ou egale a 40 cm
+2026-12-08 22:02:03,DOG_BLOCKED,dog,15.9,closed_0,Chien detecte par YOLO
+2026-12-08 22:02:09,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:06:11,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:06:16,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 22:06:17,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 22:06:20,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:09:45,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:09:49,DOG_BLOCKED,dog,14.1,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:50,DOG_BLOCKED,dog,15.9,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:50,DOG_BLOCKED,dog,15.7,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:51,DOG_BLOCKED,dog,14.8,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:51,DOG_BLOCKED,dog,14.6,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:52,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:53,DOG_BLOCKED,dog,14.5,closed_0,Chien detecte par YOLO
+2026-12-08 22:09:55,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:10:07,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:10:15,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 22:10:15,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 22:10:16,DOG_BLOCKED,dog,N/A,closed_0,Chien detecte par YOLO
+2026-12-08 22:10:17,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:10:30,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:10:35,DOG_BLOCKED,dog,16.4,closed_0,Chien detecte par YOLO
+2026-12-08 22:10:39,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C
+2026-12-08 22:11:15,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 22:11:19,DOG_BLOCKED,dog,18.5,closed_0,Chien detecte par YOLO
+2026-12-08 22:12:05,FEEDING_STARTED,cat,13.7,opened_90,Repas #1
+2026-12-08 22:12:08,GATE_CLOSED,no_animal,N/A,closed_0,Chat absent
+2026-12-08 22:12:11,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 22:12:13,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 22:12:15,MANUAL_OPEN,none,N/A,opened_90,Ouverture par bouton
+2026-12-08 22:12:17,MANUAL_CLOSE,none,N/A,closed_0,Fermeture par bouton
+2026-12-08 22:12:20,SYSTEM_STOP,none,N/A,closed,Arret manuel Ctrl+C

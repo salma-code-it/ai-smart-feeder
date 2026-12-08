@@ -1,0 +1,67 @@
+timestamp,event,animal,distance_cm,gate_status,details
+2026-12-08 12:44:02,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 12:44:06,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:10,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:14,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:19,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:23,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:28,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:32,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:47,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:52,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:44:56,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:01,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:05,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:10,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:14,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:18,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:31,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:36,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:40,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:44,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:49,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:53,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:45:58,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:46:02,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:46:03,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 12:46:34,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 12:46:36,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:46:41,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:46:45,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:46:50,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:46:54,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:05,FEED_SUCCESS,cat,11.8,opened_then_closed,Ration servie
+2026-12-08 12:47:15,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:20,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:24,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:29,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:34,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:38,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:43,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:47,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:52,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:47:56,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:48:01,DOG_BLOCKED,dog,12.2,closed,Chien detecte devant la gamelle
+2026-12-08 12:48:06,DOG_BLOCKED,dog,12.2,closed,Chien detecte devant la gamelle
+2026-12-08 12:48:10,DOG_BLOCKED,dog,13.3,closed,Chien detecte devant la gamelle
+2026-12-08 12:48:16,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 12:48:25,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 14:07:59,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 14:08:02,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:08:06,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:13,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 14:56:15,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:19,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:24,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:28,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:32,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:37,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:41,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 14:56:42,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
+2026-12-08 15:09:50,SYSTEM_START,none,N/A,closed,Initialisation complete
+2026-12-08 15:09:52,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 15:09:56,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 15:10:01,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 15:10:05,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 15:10:09,ERROR_SENSOR,none,N/A,closed,Verifier jumper 3.3V
+2026-12-08 15:10:13,SYSTEM_STOP,none,N/A,closed,Arret manuel par utilisateur
