@@ -1,201 +1,581 @@
-# AI Smart Pet Feeder
+# 🐱 AI Smart Pet Feeder
 
-Distributeur de croquettes intelligent pour chats, basé sur un **Raspberry Pi 5** et un modèle de vision **YOLO26n** exécuté directement sur la carte.
+**Un distributeur intelligent de croquettes qui reconnaît le chat et bloque l'accès au chien.**
 
-Projet de fin de module (PFM) — *Introduction aux systèmes embarqués*, Pr. ABOUHILAL Abdelmoula, M1 Intelligence Artificielle, Faculté des Sciences Semlalia, Université Cadi Ayyad, A.U. 2026/2027.
+[![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi-5-C51A4A?logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html)
+[![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://docs.python.org/3/)
+[![YOLO26n](https://img.shields.io/badge/Vision-YOLO26n%20NCNN-00FFFF)](https://docs.ultralytics.com/)
+[![Edge AI](https://img.shields.io/badge/IA-100%25%20locale-2ea44f)](https://github.com/Tencent/ncnn)
 
-**Équipe :** Halima Driouch, [autres membres à compléter]
+Projet de fin de module (PFM) — *Introduction aux systèmes embarqués*  
+Pr. ABOUHILAL Abdelmoula  
+M1 Intelligence Artificielle — Faculté des Sciences Semlalia  
+Université Cadi Ayyad — Année universitaire 2026/2027
+
+**Équipe :** *Salma Belaicha & Halima Driouch*
 
 ---
 
-## 1. Principe de fonctionnement
+## 📑 Sommaire
 
-Le système n'ouvre la trappe qu'au chat.
+1. [Présentation du projet](#-présentation-du-projet)
+2. [Principe de fonctionnement](#-principe-de-fonctionnement)
+3. [Matériel et câblage](#-matériel-et-câblage)
+4. [Structure du dépôt](#-structure-du-dépôt)
+5. [Installation](#-installation)
+6. [Lancement](#-lancement)
+7. [Tests](#-tests)
+8. [Journalisation](#-journalisation)
+9. [Paramètres de configuration](#️-paramètres-de-configuration)
+10. [Dépannage](#-dépannage)
+11. [Limites actuelles](#-limites-actuelles)
+12. [Perspectives](#-perspectives)
+13. [Bibliothèques utilisées](#-bibliothèques-utilisées)
 
-1. La caméra capture une image (640×480) à chaque tour de boucle.
-2. YOLO26n (format NCNN, 320 px, confiance 0,35) détecte un chat ou un chien.
-3. Le capteur à ultrasons US-100 mesure la distance de l'animal.
-4. Règles de décision :
-   - **Chat** détecté sur 2 images consécutives, à moins de 40 cm : le servomoteur ouvre la trappe pendant 30 s (3 bips, LED verte).
-   - **Chien** détecté : la trappe reste fermée ou se referme, le buzzer sonne 3 s (LED rouge).
-   - Après un repas, une pause de 30 s empêche une nouvelle ouverture (LED jaune).
-   - La trappe se referme après 3 images sans animal.
-5. Un **bouton poussoir** ouvre ou ferme la trappe manuellement.
-6. L'écran **OLED** affiche l'état, la distance et le nombre de repas.
-7. Chaque événement est enregistré dans `logs/feeding_log.csv`.
+---
+
+## ✨ Présentation du projet
+
+AI Smart Pet Feeder est un distributeur automatique de nourriture pour chats réalisé avec un Raspberry Pi 5 et un système de vision par ordinateur.
+
+Son objectif est de reconnaître un chat à proximité du distributeur, de vérifier sa distance et de commander automatiquement une trappe motorisée.
+
+Le système utilise :
+
+- 🧠 **Intelligence artificielle embarquée :** YOLO26n au format NCNN pour détecter les chats et les chiens.
+- 📏 **Capteur ultrasonique US-100 :** pour mesurer la distance de l'animal.
+- ⚙️ **Servomoteur SG90 :** pour ouvrir et fermer la trappe.
+- 🚨 **Buzzer :** pour signaler les événements importants.
+- 💡 **LED RGB (rouge, jaune, verte) :** pour indiquer l'état du système.
+- 🖥️ **Écran OLED :** pour afficher les informations.
+- 🕒 **RTC DS3231 :** pour disposer d'une horloge temps réel.
+- 🖐️ **Bouton poussoir :** pour commander manuellement la trappe.
+- 🧾 **Journal CSV :** pour conserver l'historique des événements.
+
+Le traitement de l'image est effectué localement sur le Raspberry Pi, sans dépendance à un service cloud.
+
+## 🔍 Principe de fonctionnement
+
+### Architecture générale
+
+```mermaid
+flowchart TD
+    CAM[Caméra CSI] --> YOLO[YOLO26n NCNN]
+    US[Capteur US-100] --> DEC{Logique de décision}
+    YOLO --> DEC
+    BTN[Bouton poussoir] --> DEC
+    RTC[RTC DS3231] --> DEC
+
+    DEC --> SERVO[Servo SG90]
+    DEC --> LED[LED rouge / jaune / verte]
+    DEC --> BUZZER[Buzzer]
+    DEC --> OLED[Écran OLED]
+    DEC --> CSV[(Journal CSV)]
+```
+
+### Étapes de fonctionnement
+
+1. La caméra capture des images de résolution 640 × 480.
+2. YOLO26n analyse les images avec une taille d'entrée de 320 pixels et un seuil de confiance de 0,35.
+3. Le système identifie le chat, le chien ou l'absence d'animal.
+4. Le capteur US-100 mesure la distance de l'animal.
+5. Le programme applique les règles de décision.
+6. Le servo commande la trappe et les indicateurs LED, OLED et buzzer signalent l'état.
+7. Les événements sont enregistrés dans un fichier CSV.
+
+### Règles de décision
+
+| Situation | Réaction |
+|---|---|
+| Chat détecté sur 2 images consécutives et distance inférieure à 40 cm | Ouverture automatique de la trappe |
+| Chien détecté, seul ou avec un chat | Fermeture immédiate, LED rouge et alarme |
+| Chat à 40 cm ou plus | Pas d'ouverture automatique |
+| Distance invalide | Pas d'ouverture automatique |
+| Aucun animal sur 3 images consécutives | Fermeture de la trappe automatique ouverte |
+| Après une distribution automatique | Fermeture puis période d'attente |
+| Appui sur le bouton | Ouverture ou fermeture manuelle |
+| Erreur caméra | Fermeture de la trappe et signalement de l'erreur |
+
+### Modes de fonctionnement
+
+**Programme principal : `main.py`**
+
+Le programme principal utilise les paramètres définis dans ses constantes de fonctionnement. Dans la version documentée ici, les valeurs sont de 3 secondes d'ouverture et 3 secondes de pause.
+
+**Programme de test : `test_main.py`**
+
+Cette variante permet de tester le comportement avec :
+
+- Ouverture automatique : 3 secondes.
+- Pause après fermeture : 30 secondes.
+- Distance maximale : 40 cm.
+- Confirmation du chat : 2 images.
+- Confirmation de l'absence : 3 images.
+
+La pause de 30 secondes permet de vérifier que le distributeur ne s'ouvre pas continuellement lorsque le chat reste devant la caméra.
+
+### Signification des LED
 
 | LED | Signification |
 |---|---|
-| Rouge | Alerte (chien) ou système arrêté |
-| Jaune | Surveillance, attente ou pause entre deux repas |
-| Verte | Trappe ouverte (repas en cours) |
+| 🔴 Rouge | Chien détecté, erreur ou alerte |
+| 🟡 Jaune | Surveillance, attente ou pause |
+| 🟢 Verte | Trappe ouverte |
 
-## 2. Matériel
+---
+
+## 🔧 Matériel et câblage
+
+### Liste des composants
 
 | Composant | Rôle |
 |---|---|
-| Raspberry Pi 5 + alimentation officielle + carte microSD | Plateforme (Raspberry Pi OS) |
-| Caméra CSI | Capture des images pour YOLO |
-| Capteur à ultrasons US-100 (mode GPIO 3,3 V, cavalier retiré) | Mesure de la distance |
-| RTC DS3231 (I2C) | Horloge temps réel |
-| Capteur de vibration SW-420 | Testé (`tests/test_sw420.py`), non utilisé par `main.py` |
-| Servomoteur SG90 | Trappe (0° fermée, 90° ouverte) |
-| Buzzer + transistor | Alertes sonores |
-| 3 LED (rouge, jaune, verte) + résistances | Indicateurs d'état |
-| Bouton poussoir | Ouverture et fermeture manuelles |
-| OLED SSD1306 128×64 (I2C) | Affichage de l'état |
+| Raspberry Pi 5, alimentation et carte microSD | Unité de traitement |
+| Caméra Raspberry Pi CSI | Capture des images |
+| US-100 | Mesure de distance par ultrasons |
+| RTC DS3231 | Horloge temps réel |
+| Servomoteur SG90 | Commande de la trappe |
+| Buzzer actif SFM-27 | Alertes sonores |
+| Transistor NPN et résistance de base | Commande du buzzer si nécessaire |
+| LED rouge, jaune et verte | Indication de l'état |
+| Résistances pour LED | Limitation du courant |
+| Bouton poussoir | Commande manuelle |
+| OLED SSD1306 128 × 64 | Affichage des informations |
 
-### Câblage (numérotation BCM, broche physique entre parenthèses)
+### Tableau de câblage
 
-| Composant | Connexion |
+Les numéros GPIO correspondent à la numérotation BCM. Les numéros entre parenthèses correspondent aux broches physiques du Raspberry Pi.
+
+| Composant | Connexion Raspberry Pi |
 |---|---|
-| OLED SSD1306 (0x3C) | SDA → GPIO2 (3), SCL → GPIO3 (5) |
-| RTC DS3231 (0x68) | Même bus I2C 1 que l'OLED |
-| Bouton poussoir | GPIO27 (13) vers GND |
-| SW-420 | DO → GPIO26 (37) |
-| Caméra | Connecteur CAM (nappe CSI) |
-| US-100 | TRIG → GPIO23 (16), ECHO → GPIO24 (18) |
-| Servomoteur SG90 | Signal → GPIO18 (12) |
-| Buzzer | Base du transistor → GPIO22 (15) |
-| LED rouge / jaune / verte | GPIO5 (29) / GPIO6 (31) / GPIO13 (33) |
+| Caméra CSI | Connecteur caméra CSI |
+| US-100 TRIG | GPIO23 — broche physique 16 |
+| US-100 ECHO | GPIO24 — broche physique 18 |
+| Servo SG90 — signal | GPIO18 — broche physique 12 |
+| Buzzer — commande | GPIO22 — broche physique 15 |
+| LED rouge | GPIO5 — broche physique 29 |
+| LED jaune | GPIO6 — broche physique 31 |
+| LED verte | GPIO13 — broche physique 33 |
+| Bouton poussoir | GPIO27 — broche physique 13, autre borne vers GND |
+| OLED SDA | GPIO2 — broche physique 3 |
+| OLED SCL | GPIO3 — broche physique 5 |
+| RTC DS3231 | Même bus I²C que l'OLED |
 
-Ces affectations sont centralisées dans `utils/config.py`.
+**Adresses I²C attendues :**
 
-> **Sécurité :** les GPIO du Raspberry Pi fonctionnent en 3,3 V. Ne pas alimenter le servomoteur directement depuis les broches du Pi : utiliser une alimentation externe avec masse commune. Éteindre la carte (`sudo shutdown now`) avant de modifier le câblage.
+| Composant | Adresse |
+|---|---|
+| OLED SSD1306 | `0x3C` |
+| RTC DS3231 | `0x68` |
 
-## 3. Structure du dépôt
+Vérification :
 
+```bash
+sudo i2cdetect -y 1
 ```
+
+Les adresses `3c` et `68` doivent apparaître si les deux composants sont correctement détectés.
+
+### Branchement du buzzer avec transistor
+
+Le GPIO du Raspberry Pi ne doit pas alimenter directement un buzzer dont le courant dépasse la capacité autorisée du GPIO.
+
+Pour un buzzer actif deux broches commandé par un transistor NPN, le principe est :
+
+```text
+                 +5V
+                  |
+              (+) Buzzer
+                  |
+              (-) Buzzer
+                  |
+                  C
+GPIO22 ---[R]--- B  Transistor NPN
+                  E
+                  |
+                 GND
+
+Raspberry Pi GND -------- GND alimentation
+```
+
+- GPIO22 commande la base du transistor à travers une résistance.
+- Le collecteur du transistor commande le côté négatif du buzzer.
+- L'émetteur est relié à GND.
+- Le côté positif du buzzer est relié à son alimentation adaptée.
+- Les masses doivent être communes.
+
+**Attention :**
+
+- La résistance représentée est une résistance de base du transistor, pas une résistance à placer arbitrairement en série avec le buzzer.
+- Sa valeur doit être choisie selon le transistor et le courant du buzzer. Une résistance de base de 1 kΩ est un point de départ courant pour une petite charge, à vérifier selon le montage.
+- Si le composant est déjà un module buzzer avec circuit de commande intégré, le montage peut être différent.
+- Ne branche jamais une tension de 5 V sur une entrée GPIO du Raspberry Pi.
+- Ne branche pas directement un buzzer de forte consommation sur une sortie GPIO.
+
+### Précautions électriques
+
+- Les GPIO du Raspberry Pi fonctionnent en logique 3,3 V.
+- Le servomoteur doit être alimenté par une alimentation adaptée et séparée si nécessaire.
+- La masse de l'alimentation du servo doit être commune avec celle du Raspberry Pi.
+- Le US-100 doit être utilisé dans le mode de fonctionnement prévu par le câblage actuel.
+- Éteindre le Raspberry Pi avant toute modification du câblage :
+
+```bash
+sudo shutdown now
+```
+
+Les affectations GPIO sont centralisées dans `utils/config.py`.
+
+---
+
+## 📁 Structure du dépôt
+
+```text
 ai-smart-feeder/
-├── main.py                  # Programme principal (boucle de contrôle)
-├── test_live.py             # Diagnostic complet de tous les composants
-├── requirements.txt         # Dépendances Python
-├── actuators/               # buzzer.py, led.py, servo.py
-├── sensors/                 # button.py, camera.py, distance_sensor.py, rtc.py
-├── display/                 # oled.py, test_i2c.py
+│
+├── main.py
+├── test_main.py
+├── test_reel.py
+├── test_live.py
+├── requirements.txt
+│
+├── actuators/
+│   ├── buzzer.py
+│   ├── led.py
+│   └── servo.py
+│
+├── sensors/
+│   ├── button.py
+│   ├── camera.py
+│   ├── distance_sensor.py
+│   └── rtc.py
+│
+├── display/
+│   ├── oled.py
+│   └── test_i2c.py
+│
 ├── ai/
-│   ├── cat_classifier.py    # Chargement de YOLO et détection chat/chien
-│   └── models/yolo26n_ncnn_model/   # Modèle exporté au format NCNN
-├── utils/                   # config.py, decision.py, logger.py
-├── tests/                   # Tests unitaires par composant
-├── logs/feeding_log.csv     # Journal des événements
-└── data/feeding_history.csv # Historique par défaut du logger
+│   ├── cat_classifier.py
+│   └── models/
+│       └── yolo26n_ncnn_model/
+│
+├── utils/
+│   ├── config.py
+│   ├── decision.py
+│   └── logger.py
+│
+├── tests/
+│   ├── test_us100.py
+│   ├── test_sg90.py
+│   ├── test_leds_bouton.py
+│   ├── test_buzzer.py
+│   ├── test_oled.py
+│   └── test_ds3231.py
+│
+├── logs/
+│   └── feeding_log.csv
 ```
 
-## 4. Installation
+*La structure représente les fichiers prévus dans le dépôt ; certains fichiers peuvent être absents selon la version réellement installée.*
 
-### 4.1 Préparer le Raspberry Pi
+---
 
-1. Installer **Raspberry Pi OS** (64 bits) sur la carte microSD, puis se connecter en SSH, VNC ou directement.
-2. Activer l'I2C : `sudo raspi-config` → *Interface Options* → *I2C* → *Yes*.
-3. Brancher la caméra CSI, puis redémarrer : `sudo reboot`.
-4. Vérifier la détection de l'OLED et du RTC : `sudo i2cdetect -y 1` doit afficher `3c` et `68`.
+## 🚀 Installation
 
-### 4.2 Installer les paquets système
+### 1. Préparer le Raspberry Pi
+
+1. Installer Raspberry Pi OS 64 bits.
+2. Activer I²C :
+
+```bash
+sudo raspi-config
+```
+
+Choisir :
+
+`Interface Options` → `I2C` → `Yes`
+
+3. Brancher la caméra CSI.
+4. Redémarrer :
+
+```bash
+sudo reboot
+```
+
+### 2. Installer les paquets système
 
 ```bash
 sudo apt update
-sudo apt install -y git python3-venv python3-pip python3-picamera2 python3-lgpio python3-opencv python3-numpy i2c-tools
+
+sudo apt install -y \
+git \
+python3-venv \
+python3-pip \
+python3-picamera2 \
+python3-lgpio \
+python3-opencv \
+python3-numpy \
+i2c-tools
 ```
 
-### 4.3 Récupérer le projet et installer les dépendances
+### 3. Télécharger le projet
 
 ```bash
 git clone https://github.com/salma-code-it/ai-smart-feeder.git
-cd ai-smart-feeder
 
+cd ai-smart-feeder
+```
+
+### 4. Créer l'environnement virtuel
+
+```bash
 python3 -m venv --system-site-packages .venv
+
 source .venv/bin/activate
+```
+
+### 5. Installer les dépendances Python
+
+```bash
 pip install -r requirements.txt
 ```
 
-L'option `--system-site-packages` donne au projet accès à `picamera2`, `lgpio` et OpenCV installés avec `apt`. L'installation d'`ultralytics` est longue, car elle télécharge aussi PyTorch.
+L'option `--system-site-packages` permet à l'environnement virtuel d'accéder aux bibliothèques système telles que Picamera2, lgpio et OpenCV installées avec `apt`.
 
-### 4.4 Vérifier l'installation
+L'installation d'Ultralytics peut être longue, notamment en raison des dépendances de traitement d'images et de PyTorch.
+
+### 6. Vérifier les composants
 
 ```bash
 python3 test_live.py
 ```
 
-Ce script teste chaque composant (caméra, US-100, RTC, servomoteur, LED, buzzer, OLED, modèle YOLO) et affiche un diagnostic.
+Ce programme permet de vérifier le fonctionnement des composants et de détecter les erreurs d'initialisation.
 
-## 5. Lancement
+---
 
-Depuis la racine du projet, avec l'environnement virtuel activé :
+## ▶️ Lancement
+
+Depuis le dossier racine du projet :
 
 ```bash
+source .venv/bin/activate
+
 python3 main.py
 ```
 
-Le programme initialise les composants un par un (OLED, LED, buzzer, servomoteur, bouton, RTC, capteur de distance, caméra, modèle YOLO), puis démarre la boucle de contrôle. Appuyer sur **Ctrl+C** pour arrêter proprement le système (trappe refermée, LED rouge).
+Pour lancer la variante de test :
 
-> `main.py` doit être lancé depuis la racine du dépôt : le chemin du modèle (`./ai/models/yolo26n_ncnn_model`) et celui du journal (`logs/feeding_log.csv`) sont relatifs.
+```bash
+python3 test_main.py
+```
 
-## 6. Tests unitaires
+Pour lancer la variante avec les créneaux de repas et le moteur de décision :
 
-Chaque composant se teste séparément, avant d'assembler le montage :
+```bash
+python3 test_reel.py
+```
+
+Pour arrêter un programme :
+
+```text
+Ctrl + C
+```
+
+Le programme doit fermer la trappe et libérer les ressources matérielles lors de son arrêt normal.
+
+**Important :** lancer les programmes depuis la racine du dépôt, car les chemins du modèle YOLO et des fichiers CSV sont relatifs.
+
+---
+
+## 🧪 Tests
+
+Les composants peuvent être testés individuellement avant de lancer le système complet.
 
 | Script | Composant testé |
 |---|---|
-| `tests/test_us100.py`, `tests/test1.py` | Capteur à ultrasons US-100 (TRIG, ECHO, niveau de GPIO24) |
-| `tests/test_camera_distance.py` | Caméra déclenchée par la distance |
-| `tests/test_sg90.py` | Servomoteur SG90 (0°, 90°, 180°) |
-| `tests/test_leds_bouton.py` | LED et bouton poussoir |
-| `tests/test_buzzer.py`, `tests/test2_buzzer.py`, `tst_buzzer.py` | Buzzer (actif/passif, PWM, transistor) |
-| `tests/test_oled.py`, `display/test_i2c.py` | Écran OLED SSD1306 |
-| `tests/test_ds3231.py` | RTC DS3231 (heure et température) |
-| `tests/test_sw420.py` | Capteur de vibration SW-420 |
-| `test_live.py` | Diagnostic complet de tous les composants |
+| `tests/test_us100.py` | Capteur ultrasonique US-100 |
+| `tests/test1.py` | Diagnostic du capteur US-100, si présent |
+| `tests/test_camera_distance.py` | Caméra et distance |
+| `tests/test_sg90.py` | Servomoteur SG90 |
+| `tests/test_leds_bouton.py` | LED et bouton |
+| `tests/test_buzzer.py` | Buzzer |
+| `tests/test2_buzzer.py` | Autre test du buzzer, si présent |
+| `tests/test_oled.py` | Écran OLED |
+| `display/test_i2c.py` | Communication I²C |
+| `tests/test_ds3231.py` | RTC DS3231 |
+| `test_live.py` | Diagnostic global |
 
-Exemple : `python3 tests/test_sg90.py`
+Exemple :
 
-## 7. Journalisation
-
-Chaque événement est ajouté à `logs/feeding_log.csv` :
-
+```bash
+python3 tests/test_sg90.py
 ```
+
+---
+
+## 🧾 Journalisation
+
+Le système conserve les événements dans :
+
+```text
+logs/feeding_log.csv
+```
+
+Format :
+
+```csv
 timestamp,event,animal,distance_cm,gate_status,details
-2026-12-08 15:56:45,FEEDING_STARTED,cat,N/A,opened_90,Repas numero 1
+2026-12-08 15:56:45,FEEDING_STARTED,cat,20,opened_90,Repas numero 1
 ```
+
+### Signification des colonnes
+
+| Colonne | Description |
+|---|---|
+| `timestamp` | Date et heure de l'événement |
+| `event` | Type d'événement |
+| `animal` | Animal détecté |
+| `distance_cm` | Distance mesurée |
+| `gate_status` | État de la trappe |
+| `details` | Informations supplémentaires |
+
+### Événements principaux
 
 | Événement | Signification |
 |---|---|
-| `SYSTEM_START` / `SYSTEM_STOP` | Démarrage et arrêt du système |
-| `CAT_DETECTED` / `CAT_LEFT` | Chat détecté / chat parti |
-| `FEEDING_STARTED` / `FEEDING_DELAY` | Repas distribué / repas retardé |
+| `SYSTEM_START` | Démarrage |
+| `SYSTEM_STOP` | Arrêt |
+| `SYSTEM_ERROR` | Erreur générale |
+| `CAMERA_ERROR` | Erreur caméra |
+| `FEEDING_STARTED` | Début de distribution |
 | `DOG_BLOCKED` | Chien détecté, ouverture bloquée |
-| `GATE_CLOSED` | Trappe refermée |
-| `MANUAL_OPEN` / `MANUAL_CLOSE` / `MANUAL_FEED` | Actions manuelles avec le bouton |
-| `ERROR_SENSOR` | Mesure du US-100 invalide |
+| `GATE_CLOSED` | Fermeture de la trappe |
+| `MANUAL_OPEN` | Ouverture manuelle |
+| `MANUAL_CLOSE` | Fermeture manuelle |
 
-## 8. Paramètres
+Les événements effectivement enregistrés dépendent de la version du programme exécutée.
 
-| Paramètre | Fichier | Valeur |
-|---|---|---|
-| Distance maximale pour ouvrir la trappe | `main.py` (`DISTANCE_LIMIT_CM`) | 40 cm |
-| Durée d'ouverture de la trappe | `main.py` (`GATE_OPEN_SECONDS`) | 30 s |
-| Pause entre deux repas | `main.py` (`COOLDOWN_SECONDS`) | 30 s |
-| Images pour confirmer un chat / l'absence d'animal | `main.py` | 2 / 3 |
-| Durée de l'alarme chien | `main.py` (`DOG_BUZZER_DURATION`) | 3 s |
-| Seuil de confiance YOLO, taille d'image | `utils/config.py` | 0,35 ; 320 px |
-| Broches GPIO, adresses I2C, angles du servomoteur | `utils/config.py` | voir section 2 |
+---
 
-## 9. Dépannage
+## ⚙️ Paramètres de configuration
 
-| Problème | Piste |
+### A. Paramètres de décision et de temporisation
+
+Les constantes ci-dessous concernent le programme de test `test_main.py`.
+
+| Variable | Valeur | Rôle |
+|---|---:|---|
+| `DISTANCE_LIMIT_CM` | 40.0 | Distance maximale autorisant l'ouverture |
+| `GATE_OPEN_SECONDS` | 3.0 | Durée d'ouverture automatique |
+| `COOLDOWN_SECONDS` | 30.0 | Pause obligatoire après fermeture |
+| `CAT_CONFIRM_FRAMES` | 2 | Nombre d'images nécessaires pour confirmer le chat |
+| `NO_ANIMAL_CONFIRM_FRAMES` | 3 | Nombre d'images sans animal avant fermeture |
+| `LOOP_DELAY` | 0.25 | Pause entre deux cycles de boucle |
+| `OLED_REFRESH_SECONDS` | 1.0 | Fréquence d'actualisation de l'écran |
+| `DOG_ALERT_INTERVAL` | 4.0 | Intervalle minimal entre les alertes répétées du chien |
+
+**À retenir :** les valeurs de `test_main.py` ne remplacent pas automatiquement celles de `main.py`.
+
+### B. Paramètres matériels de `utils/config.py`
+
+| Variable | Valeur | Fonction |
+|---|---:|---|
+| `I2C_BUS` | 1 | Bus I²C utilisé |
+| `OLED_ADDRESS` | `0x3C` | Adresse OLED |
+| `OLED_WIDTH` | 128 | Largeur OLED |
+| `OLED_HEIGHT` | 64 | Hauteur OLED |
+| `LED_RED_PIN` | 5 | GPIO LED rouge |
+| `LED_YELLOW_PIN` | 6 | GPIO LED jaune |
+| `LED_GREEN_PIN` | 13 | GPIO LED verte |
+| `BUZZER_PIN` | 22 | GPIO buzzer |
+| `BUZZER_FREQUENCY` | 2000 | Fréquence sonore configurée |
+| `BUTTON_PIN` | 27 | GPIO bouton |
+| `SERVO_PIN` | 18 | GPIO servo |
+| `SERVO_CLOSED_ANGLE` | 0° | Position fermée |
+| `SERVO_OPEN_ANGLE` | 90° | Position ouverte |
+| `DISPENSE_DURATION_SEC` | 2.5 | Durée configurée de distribution |
+| `US100_TRIG_PIN` | 23 | GPIO TRIG |
+| `US100_ECHO_PIN` | 24 | GPIO ECHO |
+| `DISTANCE_THRESHOLD_CM` | 20.0 | Seuil défini dans la configuration |
+| `CAMERA_WIDTH` | 640 | Largeur de l'image |
+| `CAMERA_HEIGHT` | 480 | Hauteur de l'image |
+| `MODEL_PATH` | `./ai/models/yolo26n_ncnn_model` | Emplacement du modèle YOLO |
+| `AI_CONFIDENCE` | 0.35 | Seuil de confiance |
+| `AI_IMAGE_SIZE` | 320 | Taille d'entrée du modèle |
+| `LOOP_DELAY_SEC` | 0.2 | Délai de boucle configuré |
+| `LOG_FILE` | `logs/feeding_log.csv` | Chemin du journal CSV |
+
+**Attention aux différences :** dans la configuration fournie, `DISTANCE_THRESHOLD_CM` vaut 20 cm, alors que les programmes décrits ici peuvent utiliser directement `DISTANCE_LIMIT_CM = 40.0`. De même, `DISPENSE_DURATION_SEC` et `LOOP_DELAY_SEC` ne sont pas nécessairement utilisés par les programmes qui définissent leurs propres constantes.
+
+Pour éviter les incohérences, il est recommandé d'unifier ces paramètres dans une seule configuration lors d'une prochaine amélioration.
+
+---
+
+## 🩺 Dépannage
+
+| Problème | Vérification |
 |---|---|
-| `ERROR_SENSOR` répété | Vérifier le câblage du US-100 : 3,3 V, GND, TRIG, ECHO, cavalier retiré (mode GPIO). `tests/test1.py` vérifie le niveau de GPIO24. |
-| OLED ou RTC non détectés | Activer l'I2C, puis `sudo i2cdetect -y 1` (adresses `3c` et `68`). |
-| Erreur d'initialisation de la caméra | Vérifier la nappe CSI, puis `rpicam-hello`. |
-| `RPi.GPIO` ne fonctionne pas | Normal sur Raspberry Pi 5 : le projet utilise `gpiozero` avec le pilote `lgpio`. |
-| Servomoteur qui tremble ou redémarre le Pi | Alimentation externe avec masse commune. |
+| Distance US-100 invalide | Vérifier les broches TRIG/ECHO, le mode du capteur et le programme de test |
+| OLED non détecté | Activer I²C et exécuter `sudo i2cdetect -y 1` |
+| RTC absent | Vérifier l'adresse `0x68` et le bus I²C |
+| Caméra non initialisée | Vérifier la nappe CSI et exécuter `rpicam-hello` |
+| Erreur `RPi.GPIO` | Utiliser gpiozero et lgpio sur Raspberry Pi 5 |
+| Servo qui tremble | Vérifier l'alimentation externe et la masse commune |
+| Buzzer silencieux | Vérifier la polarité, le transistor éventuel, la résistance de base et le signal GPIO22 |
+| YOLO ne détecte pas le chat | Vérifier le chemin du modèle, l'éclairage et le seuil de confiance |
 
-## 10. Crédits et bibliothèques
+---
 
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) : modèle YOLO26n pré-entraîné (classes COCO : chat, chien), exporté au format [NCNN](https://github.com/Tencent/ncnn).
-- [gpiozero](https://gpiozero.readthedocs.io) et [lgpio](http://abyz.me.uk/lg/) : gestion des GPIO.
-- [Picamera2](https://github.com/raspberrypi/picamera2) : capture caméra.
-- [OpenCV](https://opencv.org), [NumPy](https://numpy.org), [Pillow](https://python-pillow.org) : traitement d'images.
-- [luma.oled](https://luma-oled.readthedocs.io) : écran OLED SSD1306.
-- [smbus2](https://github.com/kplattner/smbus2) : communication I2C avec le DS3231.
-- Assistance par IA : [à compléter si utilisée, comme l'exige le sujet du PFM].
+## 🚧 Limites actuelles
+
+- Le système ne mesure pas encore le poids des croquettes.
+- Aucun capteur de niveau de nourriture n'est intégré.
+- Certaines opérations du buzzer et du servo peuvent bloquer temporairement la boucle.
+- La détection dépend de l'éclairage et de l'angle de la caméra.
+- Le système ne reconnaît pas individuellement chaque chat.
+- Le journal CSV utilise l'horloge système ; le DS3231 fournit l'heure au programme selon son implémentation.
+
+---
+
+## 🔮 Perspectives
+
+| Priorité | Amélioration |
+|---|---|
+| Court terme | Unifier les paramètres de configuration |
+| Court terme | Intégrer les créneaux de repas et le moteur de décision |
+| Court terme | Améliorer la gestion des erreurs des capteurs |
+| Moyen terme | Ajouter une cellule de charge HX711 |
+| Moyen terme | Ajouter un capteur de niveau de croquettes |
+| Moyen terme | Rendre les temporisations non bloquantes |
+| Moyen terme | Configurer le démarrage automatique avec systemd |
+| Long terme | Reconnaissance individuelle des chats |
+| Long terme | Tableau de bord de suivi |
+| Long terme | Notifications et analyse des habitudes alimentaires |
+
+---
+
+## 📚 Bibliothèques utilisées
+
+| Bibliothèque | Utilisation |
+|---|---|
+| [Ultralytics](https://github.com/ultralytics/ultralytics) | Chargement et inférence YOLO26n |
+| [NCNN](https://github.com/Tencent/ncnn) | Exécution optimisée du modèle |
+| [gpiozero](https://gpiozero.readthedocs.io/) | Gestion des GPIO |
+| [lgpio](http://abyz.me.uk/lg/) | Gestion GPIO sur Raspberry Pi 5 |
+| [Picamera2](https://github.com/raspberrypi/picamera2) | Capture des images |
+| [OpenCV](https://opencv.org/) | Traitement des images |
+| [NumPy](https://numpy.org/) | Calcul numérique |
+| [Pillow](https://python-pillow.org/) | Affichage graphique OLED |
+| [smbus2](https://github.com/kplattner/smbus2) | Communication I²C |
+| `time`, `datetime`, `csv`, `os`, `argparse`, `statistics` | Bibliothèques standard Python |
+
+---
+
+## 🤝 Crédits
+
+- Modèle YOLO26n pré-entraîné sur le jeu de classes COCO, utilisé pour la détection des chats et des chiens.
+- Projet réalisé dans le cadre du module *Introduction aux systèmes embarqués*.
+- Assistance par IA : outils d'IA utilisés pour aider à la programmation, au débogage et à la rédaction de la documentation.
+
+**Université Cadi Ayyad — Faculté des Sciences Semlalia — Master Intelligence Artificielle — 2026/2027**
