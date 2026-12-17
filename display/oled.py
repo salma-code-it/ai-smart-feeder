@@ -6,8 +6,7 @@ import time
 
 class OLEDDisplay:
 
-    def __init__(self, port=1, address=0x3C,
-                 width=128, height=64, driver="auto"):
+    def __init__(self, port=1, address=0x3C,width=128, height=64, driver="auto"):
 
         self.port = port
         self.address = address

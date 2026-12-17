@@ -5,7 +5,7 @@ from datetime import datetime
 
 class FeedingLogger:
 
-    def __init__(self, log_file="data/feeding_history.csv"):
+    def __init__(self, log_file="logs/feeding_log.csv"):
         self.log_file = log_file
         folder = os.path.dirname(self.log_file)
         if folder:
