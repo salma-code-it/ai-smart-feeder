@@ -62,11 +62,26 @@ Découvrez la démonstration réelle du projet AI Smart Pet Feeder : détection 
 
 ## 🌐 Plateforme de documentation interactive
 
-Une page web présente le prototype avec nos vraies photos : un clic sur un composant ouvre sa fiche (définition, rôle dans le projet, câblage, fichier de code et test associés).
+Une page web présente le prototype avec nos vraies photos. Un clic sur un composant ouvre sa fiche : définition, rôle dans le projet, câblage, fichier de code et test associés.
 
-🔗 **[Ouvrir la plateforme](https://salma-code-it.github.io/ai-smart-feeder/)**
+### Ouvrir la plateforme
 
-Pour l'ouvrir en local, ouvrir le fichier `docs/index.html` dans un navigateur.
+1. Télécharger le dépôt (bouton **Code → Download ZIP** sur GitHub) ou le cloner :
+
+```bash
+git clone https://github.com/salma-code-it/ai-smart-feeder.git
+```
+
+2. Ouvrir le fichier `docs/index.html` dans un navigateur (double-clic).
+
+Aucune installation n'est nécessaire : la page fonctionne hors ligne.
+
+### Contenu
+
+- Une vue d'ensemble du prototype avec des repères cliquables.
+- Une fiche pour chacun des 9 composants.
+- Le schéma de décision : caméra, YOLO26n, décision, trappe et alarme, journal CSV.
+- Une galerie de photos du prototype.
 
 Les photos sont dans `docs/photos/` : remplacer un fichier (même nom, format JPG) change l'image correspondante.
 
