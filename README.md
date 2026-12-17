@@ -54,6 +54,12 @@ Le système utilise :
 
 Le traitement de l'image est effectué localement sur le Raspberry Pi, sans dépendance à un service cloud.
 
+## 🎥 Démonstration vidéo
+
+Découvrez la démonstration réelle du projet AI Smart Pet Feeder : détection du chat et du chien, commande manuelle et fonctionnement du distributeur.
+
+📹 **[Regarder la vidéo du projet sur Google Drive](https://drive.google.com/drive/folders/1Iimo3IBRoSZWgx7LPc8dQxkC9h1TD4E6?usp=sharing)**
+
 ## 🔍 Principe de fonctionnement
 
 ### Architecture générale
