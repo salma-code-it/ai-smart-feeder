@@ -1,0 +1,8 @@
+# Dépendances Python (pip). Sur Raspberry Pi OS, installer aussi avec apt :
+#   python3-picamera2 python3-lgpio python3-opencv python3-numpy
+ultralytics
+ncnn
+luma.oled
+smbus2
+pillow
+gpiozero
