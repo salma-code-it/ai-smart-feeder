@@ -60,6 +60,16 @@ Découvrez la démonstration réelle du projet AI Smart Pet Feeder : détection 
 
 📹 **[Regarder la vidéo du projet sur Google Drive](https://drive.google.com/drive/folders/1Iimo3IBRoSZWgx7LPc8dQxkC9h1TD4E6?usp=sharing)**
 
+## 🌐 Plateforme de documentation interactive
+
+Une page web présente le prototype avec nos vraies photos : un clic sur un composant ouvre sa fiche (définition, rôle dans le projet, câblage, fichier de code et test associés).
+
+🔗 **[Ouvrir la plateforme](https://salma-code-it.github.io/ai-smart-feeder/)**
+
+Pour l'ouvrir en local, ouvrir le fichier `docs/index.html` dans un navigateur.
+
+Les photos sont dans `docs/photos/` : remplacer un fichier (même nom, format JPG) change l'image correspondante.
+
 ## 🔍 Principe de fonctionnement
 
 ### Architecture générale
@@ -244,6 +254,7 @@ ai-smart-feeder/
 ├── test_reel.py
 ├── test_live.py
 ├── requirements.txt
+├── README.md
 │
 ├── actuators/
 │   ├── buzzer.py
@@ -280,6 +291,14 @@ ai-smart-feeder/
 │
 ├── logs/
 │   └── feeding_log.csv
+│
+└── docs/                    # Plateforme de documentation interactive
+    ├── index.html           # Page web (ouvrir dans un navigateur)
+    └── photos/              # Photos réelles du prototype
+        ├── montage.jpg      # Vue d'ensemble avec les repères cliquables
+        ├── pi.jpg, cam.jpg, us100.jpg, oled.jpg, led.jpg,
+        │   servo.jpg, buz.jpg, btn.jpg, rtc.jpg   # Une photo par composant
+        └── g1.jpg ... g4.jpg                      # Galerie du prototype
 ```
 
 *La structure représente les fichiers prévus dans le dépôt ; certains fichiers peuvent être absents selon la version réellement installée.*
