@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Smart Pet Feeder – Documentation technique</title>
+<style>
+:root{--bg:#ffffff;--pn:#f5f7fa;--ln:#d9e0ea;--tx:#1b2433;--mu:#5b6b82;--cy:#0e7490;--gr:#15803d;--am:#b45309}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--ln)}
+h1{font-size:20px}header p{color:var(--mu);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);border-radius:20px;padding:3px 12px;font-size:13px;color:var(--mu)}
+.chip b{color:var(--cy);font-size:15px}
+main{display:grid;grid-template-columns:260px 1fr 380px;gap:16px;padding:16px 22px}
+section{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;min-width:0}
+h2{font-size:15px;margin-bottom:10px}
+#list{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto}
+.it{display:flex;gap:10px;align-items:center;padding:7px;border:1px solid var(--ln);border-radius:10px;background:transparent;color:var(--tx);cursor:pointer;text-align:left;font:inherit}
+.it:hover{border-color:var(--mu)}.it.on{border-color:var(--cy);background:#e0f4f9}
+.it svg{width:54px;height:34px;border-radius:6px;flex:none}
+.it small{display:block;color:var(--mu);font-size:12px}
+#hero{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#eef2f7;border:1px solid var(--ln)}
+#hero>img,#hero>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;border:2px solid var(--cy);background:#ffffff;color:var(--cy);font:700 12px/24px "Segoe UI",sans-serif;text-align:center;cursor:pointer;box-shadow:0 1px 6px rgba(14,116,144,.45);padding:0}
+.hs.on{background:var(--cy);color:#ffffff;transform:scale(1.2)}
+.note{color:var(--mu);font-size:12px;margin-top:8px}
+#flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:4px}
+#flow div{flex:1;min-width:110px;border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:12px;color:var(--mu)}
+#flow b{display:block;color:var(--tx);font-size:13px}
+#flow i{align-self:center;color:var(--cy);font-style:normal}
+.bd{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;border:1px solid}
+.ok{color:var(--gr);border-color:var(--gr)}.ut{color:var(--cy);border-color:var(--cy)}.no{color:var(--am);border-color:var(--am)}
+#det h3{font-size:19px;margin:8px 0 2px}#det h4{font-size:14px;margin:14px 0 4px;color:var(--cy)}
+#ph{border-radius:8px;overflow:hidden;border:1px solid var(--ln);margin-top:8px}#ph img,#ph svg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#ph span{display:block;font-size:11px;color:var(--mu);padding:3px 8px;background:#eef2f7}
+ol,ul{padding-left:20px}li{margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--ln);padding:4px 7px;text-align:left}th{color:var(--mu);font-weight:600}
+code{background:#eef2f7;border:1px solid var(--ln);border-radius:4px;padding:1px 5px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media(max-width:1100px){main{grid-template-columns:1fr}#list{max-height:none;flex-direction:row;overflow:auto}.it{min-width:190px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>AI Smart Pet Feeder</h1><p>Documentation technique – PFM Systèmes embarqués, M1 IA – Faculté des Sciences Semlalia</p></div>
+</header>
+<main>
+ <section><h2>Composants (9)</h2><div id="list"></div></section>
+ <div style="display:grid;gap:16px;align-content:start;min-width:0">
+  <section><h2>Le prototype</h2>
+   <div id="hero"></div>
+   <p class="note">Clique sur un repère pour ouvrir la fiche du composant.</p>
+  </section>
+  <section><h2>Comment le système décide</h2>
+   <div id="flow">
+    <div><b>Caméra CSI</b>image 640×480</div><i>→</i>
+    <div><b>YOLO26n</b>chat ou chien, confiance 0,35</div><i>→</i>
+    <div><b>Décision</b>chat confirmé sur 2 images et distance ≤ 40 cm</div><i>→</i>
+    <div><b>Trappe et alarme</b>servo à 90° pendant 30 s ; buzzer 3 s si chien</div><i>→</i>
+    <div><b>Journal CSV</b>chaque événement</div>
+   </div>
+  </section>
+ </div>
+ <section id="det" aria-live="polite"></section>
+</main>
+<section style="margin:0 22px 22px"><h2>Le prototype en photos</h2><div id="gal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div></section>
+<script>
+/* === CONFIG ===
+ Photos réelles dans docs/photos/ (remplace un fichier pour changer une photo) :
+ montage.jpg (vue d'ensemble) + un fichier par composant : <id>.jpg.
+ x et y = position du repère sur la photo, en % (Maj+clic sur la photo du prototype pour lire les coordonnées). */
+const C=[
+{id:"pi",n:"Raspberry Pi 5",s:"Carte principale",st:["ut","Plateforme"],x:58,y:19,
+ d:"Ordinateur monocarte de la Fondation Raspberry Pi, équipé de 40 broches GPIO qui fonctionnent en 3,3 V. Il fait tourner Raspberry Pi OS.",
+ r:["Exécute <code>main.py</code> : la boucle de contrôle qui lit les capteurs, décide et commande les actionneurs.","Exécute le modèle YOLO26n directement sur la carte (format NCNN).","Sur le prototype, il est alimenté en USB-C et refroidi par un ventilateur.","Les GPIO sont pilotés avec gpiozero et le pilote lgpio, car RPi.GPIO ne fonctionne pas sur le Pi 5."],
+ p:[["Alimentation","Officielle 5 V","Carte et USB"],["GPIO","3,3 V","gpiozero + lgpio"]],f:"main.py",t:"test_live.py (diagnostic complet)"},
+{id:"cam",n:"Caméra CSI",s:"Vision",st:["ok","Validé en intégration"],x:78,y:15,
+ d:"Raspberry Pi Camera Module 3 (nom imprimé sur la carte), relié par une nappe au connecteur CSI du Raspberry Pi. Il fournit les images à analyser.",
+ r:["Capture une image 640×480 à chaque tour de boucle avec Picamera2.","L'image est envoyée à YOLO26n pour détecter un chat ou un chien."],
+ p:[["Nappe","Connecteur CAM","Interface CSI"]],f:"sensors/camera.py",t:"tests/test_camera_distance.py"},
+{id:"oled",n:"Écran OLED SSD1306",s:"Affichage",st:["ut","Test unitaire réalisé"],x:57,y:41,
+ d:"Écran de 128×64 pixels, à contrôleur SSD1306, relié en I2C. Chaque pixel émet sa propre lumière.",
+ r:["Affiche l'état du système, la distance mesurée et le nombre de repas.","Rafraîchi environ une fois par seconde avec la bibliothèque luma.oled."],
+ p:[["SDA","GPIO2 (broche 3)","Données I2C"],["SCL","GPIO3 (broche 5)","Horloge I2C"],["Adresse","0x3C","Bus I2C 1"]],f:"display/oled.py",t:"tests/test_oled.py, display/test_i2c.py"},
+{id:"us100",n:"Capteur US-100",s:"Distance par ultrasons",st:["ok","Validé en intégration"],x:37,y:26,
+ d:"Capteur de distance qui émet une onde ultrasonore et mesure le temps de retour de l'écho. Distance = durée × 343 m/s ÷ 2.",
+ r:["Mesure la distance de l'animal : la trappe ne s'ouvre que s'il est à 40 cm ou moins.","Utilisé en mode GPIO 3,3 V (cavalier retiré), compatible avec les GPIO du Pi.","Journal réel : des mesures de 11 à 89 cm."],
+ p:[["TRIG","GPIO23 (broche 16)","Impulsion de 10 µs"],["ECHO","GPIO24 (broche 18)","Durée de l'écho"],["Mode","GPIO 3,3 V","Cavalier retiré"]],f:"sensors/distance_sensor.py",t:"tests/test_us100.py, tests/test1.py"},
+{id:"servo",n:"Servomoteur SG90",s:"Trappe",st:["ok","Validé en intégration"],x:32,y:70,
+ d:"Micro-servomoteur dont l'angle dépend de la largeur d'une impulsion PWM (environ 0,5 à 2,5 ms).",
+ r:["0° : trappe fermée. 90° : trappe ouverte.","Ouvre la trappe 30 s pour un chat confirmé, puis la referme.","Sur le prototype, son bras blanc est fixé à la bouteille découpée en entonnoir qui sert de distributeur.","Le signal PWM est coupé au repos pour éviter que le servo ne tremble."],
+ p:[["Signal","GPIO18 (broche 12)","PWM"]],f:"actuators/servo.py",t:"tests/test_sg90.py"},
+{id:"buz",n:"Buzzer et transistor",s:"Alertes sonores",st:["ut","Test unitaire réalisé"],x:53,y:35,
+ d:"Avertisseur sonore piloté en PWM. Un transistor amplifie le signal, car un GPIO ne peut fournir qu'un faible courant.",
+ r:["3 bips quand un chat est accepté.","Alarme de 3 s à 2 kHz quand un chien est détecté."],
+ p:[["Base du transistor","GPIO22 (broche 15)","PWM 2 kHz"]],f:"actuators/buzzer.py",t:"tests/test_buzzer.py, test2_buzzer.py, tst_buzzer.py"},
+{id:"led",n:"LED rouge, jaune, verte",s:"État du système",st:["ut","Test unitaire réalisé"],x:45,y:30,
+ d:"Trois diodes électroluminescentes, chacune protégée par une résistance en série.",
+ r:["Rouge : alerte (chien) ou système arrêté.","Jaune : surveillance, attente ou pause entre deux repas.","Verte : trappe ouverte, repas en cours."],
+ p:[["Rouge","GPIO5 (broche 29)","Sortie"],["Jaune","GPIO6 (broche 31)","Sortie"],["Verte","GPIO13 (broche 33)","Sortie"]],f:"actuators/led.py",t:"tests/test_leds_bouton.py"},
+{id:"btn",n:"Bouton poussoir",s:"Commande manuelle",st:["ok","Validé en intégration"],x:50,y:33,
+ d:"Contact mécanique relié à la masse quand on appuie. Un anti-rebond de 50 ms évite les faux appuis multiples.",
+ r:["Ouvre ou ferme la trappe à la main.","Chaque action est écrite dans le journal (MANUAL_OPEN, MANUAL_CLOSE)."],
+ p:[["Contact","GPIO27 (broche 13)","L'autre côté va à GND"]],f:"sensors/button.py",t:"tests/test_leds_bouton.py"},
+{id:"rtc",n:"RTC DS3231",s:"Horloge temps réel",st:["ut","Test unitaire réalisé"],x:62,y:62,
+ d:"Horloge de précision à quartz compensé en température, reliée en I2C, qui garde l'heure grâce à sa pile de secours.",
+ r:["Fournit la date et l'heure des événements du journal.","Si le module est absent, le programme utilise l'heure du système.","Peut aussi lire sa température interne (testée dans test_ds3231.py)."],
+ p:[["SDA / SCL","GPIO2 / GPIO3","Même bus que l'OLED"],["Adresse","0x68","Bus I2C 1"]],f:"sensors/rtc.py",t:"tests/test_ds3231.py"}];
+
+const G={pi:'<rect x="90" y="40" width="140" height="100" rx="8" fill="#1f7a4d"/><rect x="140" y="65" width="40" height="40" fill="#9aa7b4"/><rect x="100" y="110" width="40" height="22" fill="#cfd6dd"/>',
+cam:'<rect x="125" y="60" width="70" height="70" rx="6" fill="#1f5fa8"/><circle cx="160" cy="88" r="20" fill="#111"/><circle cx="160" cy="88" r="9" fill="#27d3e6"/>',
+oled:'<rect x="100" y="45" width="120" height="90" rx="6" fill="#1f5fa8"/><rect x="112" y="58" width="96" height="48" fill="#000"/><text x="160" y="87" fill="#27d3e6" font-size="14" text-anchor="middle">PFM</text>',
+us100:'<rect x="80" y="50" width="160" height="80" rx="6" fill="#1f5fa8"/><circle cx="125" cy="90" r="25" fill="#b8c0c8"/><circle cx="195" cy="90" r="25" fill="#b8c0c8"/><circle cx="125" cy="90" r="10" fill="#333"/><circle cx="195" cy="90" r="10" fill="#333"/>',
+servo:'<rect x="105" y="60" width="110" height="60" rx="5" fill="#2b6cb0"/><circle cx="195" cy="70" r="14" fill="#ddd"/><rect x="195" y="40" width="8" height="40" fill="#ddd"/>',
+buz:'<circle cx="160" cy="90" r="45" fill="#222"/><circle cx="160" cy="90" r="9" fill="#555"/>',
+led:'<circle cx="110" cy="90" r="24" fill="#ef4444"/><circle cx="160" cy="90" r="24" fill="#fbbf24"/><circle cx="210" cy="90" r="24" fill="#4ade80"/>',
+btn:'<rect x="125" y="55" width="70" height="70" rx="8" fill="#333"/><circle cx="160" cy="90" r="24" fill="#888"/>',
+rtc:'<rect x="105" y="50" width="110" height="80" rx="6" fill="#1f5fa8"/><circle cx="185" cy="100" r="18" fill="#c0c7cf"/><rect x="120" y="65" width="40" height="18" fill="#222"/>'};
+const ico=(id,lab)=>`<svg viewBox="0 0 320 180" role="img" aria-label="Illustration ${lab}"><rect width="320" height="180" fill="#e8eef5"/>${G[id]}</svg>`;
+
+const GAL=[["g1","Vue de face : caméra, US-100, OLED, LED et distributeur"],["g2","Vue de côté : OLED, LED, bouteille en entonnoir et servomoteur"],["g3","Câblage : Raspberry Pi 5, breadboard, buzzer et OLED"],["g4","Breadboard : LED, bouton, buzzer et OLED"]];
+document.getElementById("gal").innerHTML=GAL.map(g=>`<a href="photos/${g[0]}.jpg" target="_blank" rel="noopener" style="color:var(--mu);font-size:12px;text-decoration:none"><img src="photos/${g[0]}.jpg" alt="${g[1]}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--ln)" onerror="this.parentNode.style.display='none'">${g[1]}</a>`).join("");
+const $=s=>document.querySelector(s);let cur="us100";
+function photo(box,id,lab,cap){const im=new Image();im.alt=lab;im.src="photos/"+id+".jpg";
+ box.innerHTML=ico(id,lab)+`<span>Illustration. Ajoute ta photo : photos/${id}.jpg</span>`;
+ im.onload=()=>{box.innerHTML="";box.append(im);box.insertAdjacentHTML("beforeend",`<span>${cap||lab}</span>`)}}
+function show(id){cur=id;const c=C.find(k=>k.id===id);
+ document.querySelectorAll(".it,.hs").forEach(e=>e.classList.toggle("on",e.dataset.id===id));
+ $("#det").innerHTML=`<h2>Fiche du composant</h2><span class="bd ${c.st[0]}">${c.st[1]}</span><h3>${c.n}</h3><p style="color:var(--mu);font-size:13px">${c.s}</p><div id="ph"></div>
+ <h4>Définition</h4><p>${c.d}</p><h4>Rôle dans le projet</h4><ul>${c.r.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <h4>Câblage</h4><table><tr><th>Broche</th><th>Raspberry Pi</th><th>Rôle</th></tr>${c.p.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>
+ <h4>Code et test</h4><p>Code : <code>${c.f}</code><br>Test : <code>${c.t}</code></p>`;
+ photo($("#ph"),c.id,c.n,c.n+" (photo réelle)")}
+$("#list").innerHTML=C.map((c,i)=>`<button class="it" data-id="${c.id}">${ico(c.id,c.n)}<span>${i+1}. ${c.n}<small>${c.s}</small></span></button>`).join("");
+const hero=$("#hero");
+function fallback(){hero.innerHTML=`<svg viewBox="0 0 100 62.5" preserveAspectRatio="none"><rect width="100" height="62.5" fill="#eef2f7"/>${C.map(c=>`<line x1="50" y1="31" x2="${c.x}" y2="${c.y*.625}" stroke="#9fb3c8" stroke-width=".3"/>`).join("")}<rect x="40" y="22" width="20" height="18" rx="1.5" fill="#1f7a4d"/><text x="50" y="32.5" fill="#fff" font-size="2.6" text-anchor="middle">Raspberry Pi 5</text><text x="50" y="60" fill="#5b6b82" font-size="1.8" text-anchor="middle">Illustration du câblage. Ajoute ta photo : photos/montage.jpg</text></svg>`;marks()}
+function marks(){C.forEach((c,i)=>{const b=document.createElement("button");b.className="hs";b.dataset.id=c.id;b.textContent=i+1;b.title=c.n;b.setAttribute("aria-label",c.n);b.style.left=c.x+"%";b.style.top=c.y+"%";hero.append(b)});show(cur)}
+const mi=new Image();mi.alt="Vue d'ensemble du prototype réel";mi.src="photos/montage.jpg";
+mi.onload=()=>{hero.append(mi);marks()};mi.onerror=fallback;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-id]");if(t)show(t.dataset.id)});
+hero.addEventListener("click",e=>{if(e.shiftKey){const r=hero.getBoundingClientRect();console.log(`x:${Math.round((e.clientX-r.left)/r.width*100)},y:${Math.round((e.clientY-r.top)/r.height*100)}`)}});
+</script>
+</body>
+</html>
