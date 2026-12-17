@@ -101,7 +101,7 @@ sudo apt install -y git python3-venv python3-pip python3-picamera2 python3-lgpio
 ### 4.3 Récupérer le projet et installer les dépendances
 
 ```bash
-git clone <URL_DU_DEPOT>
+git clone https://github.com/salma-code-it/ai-smart-feeder.git
 cd ai-smart-feeder
 
 python3 -m venv --system-site-packages .venv
